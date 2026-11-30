@@ -1,21 +1,20 @@
 class Solution:
     def merge(self, intervals: List[List[int]]) -> List[List[int]]:
-        #first sort
-        #check 1stand 2nd if both can be merged then merge
-
+        
+        #sort
         intervals.sort()
-        res=[]
-        start=intervals[0][0]
-        end=intervals[0][1]
+        result=[]
+        first=intervals[0][0]
+        second=intervals[0][1]
 
         for x in intervals[1:]:
-            first,second=x
-            
-            if first<=end:
-                end=max(end,second)
+            start,end=x
+
+            if start<=second:
+                second=max(second,end)
             else:
-                res.append([start,end])
-                start=first
-                end=second
-        res.append([start,end])
-        return res
+                result.append([first,second])
+                first=start
+                second=end
+        result.append([first,second])
+        return result
