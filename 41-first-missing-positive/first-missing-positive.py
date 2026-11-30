@@ -1,11 +1,13 @@
 class Solution:
     def firstMissingPositive(self, nums: List[int]) -> int:
-        x=set(nums)
-        max_pos=1
-        for i in range(len(nums)):
-            if nums[i]>0:
-                max_pos = max(max_pos, nums[i])
-        for i in range(1, max_pos+1):
-            if i not in x:
+        
+        s=set(nums) #{0,1,2,3,4,5,6}->7 
+        m=max(nums)
+        if m<=0:
+            return 1
+        mini=min(nums)
+        N=len(nums)
+        for i in range(1,m+1):
+            if i not in s:
                 return i
-        return max_pos+1
+        return m+1
