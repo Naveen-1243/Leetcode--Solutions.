@@ -1,22 +1,22 @@
 class Solution:
     def checkValidString(self, s: str) -> bool:
         
-        l=0
-        h=0
+        left=0
+        right=0
 
         for i in s:
             if i == "(":
-                l+=1
-                h+=1
+                left+=1
+                right+=1
             elif i == ")":
-                l-=1
-                h-=1
-            else:
-                l-=1
-                h+=1
+                left-=1
+                right-=1
+            else: # *     
+                left-=1
+                right+=1
             
-            if h<0:
+            if right < 0:
                 return False
-            if l<0:
-                l=0
-        return l==0
+            if left<0:
+                left=0
+        return left==0
