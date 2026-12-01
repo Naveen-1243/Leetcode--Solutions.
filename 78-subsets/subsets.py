@@ -2,16 +2,21 @@ class Solution:
     def subsets(self, nums: List[int]) -> List[List[int]]:
         
         res=[]
-        
-        def dfs(i,path):
-            if i==len(nums):
+        path=[]
+    
+        def back(i):
+            if i == len(nums):
                 res.append(path.copy())
-                return 
-            path.append(nums[i])
-            dfs(i+1,path)
+                return
 
+            #take
+            path.append(nums[i])
+            back(i+1)
             path.pop()
-            dfs(i+1,path)
+            
+            #skip
+            back(i+1)
+            
         
-        dfs(0,[])
+        back(0)
         return res
