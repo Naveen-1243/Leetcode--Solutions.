@@ -1,1 +1,1 @@
-<h2>n-queens Notes</h2><hr>[ Time taken: 14hrs 50m 13s ]
+<h2>n-queens Notes</h2><hr>[ Time taken: 4m 31s ]
