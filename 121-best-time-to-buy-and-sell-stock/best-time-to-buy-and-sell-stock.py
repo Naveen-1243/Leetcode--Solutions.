@@ -1,13 +1,12 @@
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
         
-        mini=prices[0]
-        best=0
-
+        minimum=prices[0]     # 7 3 4 2 6  m->7 3 2 
+        max_profit=0
         for i in prices[1:]:
-            if i <mini:
-                mini=i
-            res=i-mini
-            best=max(best, res)
-        
-        return best
+            
+            minimum=min(i,minimum)
+
+            profit=i-minimum
+            max_profit=max(max_profit,profit)
+        return max_profit
