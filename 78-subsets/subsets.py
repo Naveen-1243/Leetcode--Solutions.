@@ -1,22 +1,21 @@
 class Solution:
     def subsets(self, nums: List[int]) -> List[List[int]]:
         
+        answer=[]
         res=[]
-        path=[]
-    
-        def back(i):
-            if i == len(nums):
-                res.append(path.copy())
-                return
+        N=len(nums)
 
-            #take
-            path.append(nums[i])
-            back(i+1)
-            path.pop()
+        def backtrack(i):
+            if i == N:
+                answer.append(res.copy())
+                return
             
-            #skip
-            back(i+1)
+            res.append(nums[i])
+            backtrack(i+1)
+            res.pop()
+
+            backtrack(i+1)
             
-        
-        back(0)
-        return res
+
+        backtrack(0)
+        return answer
