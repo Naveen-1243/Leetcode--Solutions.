@@ -1,9 +1,9 @@
-from functools import cmp_to_key
 class Solution:
     def largestNumber(self, nums: List[int]) -> str:
+        x=[]
+        for i in nums:
+            x.append(str(i))
         
-        x=list(map(str, nums))
-
         def compare(a, b):
             if a+b > b+a:
                 return -1
