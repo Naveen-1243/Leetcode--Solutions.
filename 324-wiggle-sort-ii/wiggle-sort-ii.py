@@ -1,14 +1,17 @@
 class Solution:
     def wiggleSort(self, nums: List[int]) -> None:
+        
+        # 6 5 4 1 1 1
+        # 3 3 2 2 1 1
+        nums.sort(reverse=True)
         N=len(nums)
-        heap=[-i for i in nums]        #max heap
-        heapq.heapify(heap)
-
-
+        res=[0]*N
+        c=0
         for i in range(1,N,2):
-            top=-heapq.heappop(heap)
-            nums[i]=top
+            res[i]=nums[c]
+            c+=1
         
         for i in range(0,N,2):
-            top=-heapq.heappop(heap)
-            nums[i]=top
+            res[i]=nums[c]
+            c+=1
+        nums[:]=res
