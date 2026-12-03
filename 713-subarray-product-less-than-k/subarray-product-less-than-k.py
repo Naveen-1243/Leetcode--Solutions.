@@ -7,7 +7,7 @@ class Solution:
         result=0
         for right in range(len(nums)):
             product *= nums[right]
-
+            
             while product >= k:
                 product //= nums[left]
                 left += 1
