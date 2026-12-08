@@ -1,16 +1,20 @@
 class Solution:
     def longestOnes(self, nums: list[int], k: int) -> int:
-        left=0
+        l=0
         res=0
         best=0
-        zero_count=0
-        for right in range(len(nums)):
-            if nums[right]==0:
-                zero_count+=1
-                while zero_count>k:
-                    if nums[left]==0:
-                        zero_count-=1
-                    left+=1
-            res=right-left+1
-            best=max(res,best)
+
+        zeros=0
+
+        for r in range(len(nums)):
+            if nums[r]==0:
+                zeros += 1
+
+                while zeros >k:
+                    if nums[l]==0:
+                        zeros -= 1
+                    l+=1
+                    
+            res=r-l+1
+            best=max(best,res)
         return best
