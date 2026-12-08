@@ -9,15 +9,13 @@ class Solution:
         if not head or not head.next:
             return head
         
-        
-        cur=head
         prev=None
+        cur=head
 
         while cur:
-            next=cur.next
+            temp=cur.next
             cur.next=prev
 
             prev=cur
-            cur=next
-        
+            cur=temp
         return prev
